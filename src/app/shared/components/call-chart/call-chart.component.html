@@ -16,6 +16,10 @@
     <g [attr.data-status]="bar.status" [class.today]="bar.isToday">
       <title>{{ bar.title }}</title>
       <rect class="slot" [attr.x]="bar.slotX" [attr.y]="padTop" [attr.width]="bar.slotWidth" [attr.height]="baseline - padTop" />
+      <!-- Lys rød søyle opp til målet på arbeidsdager som ikke nådde det, så også dager med 0 synes. Ikke i dag, dagen er ikke over. -->
+      @if (bar.status === 'missed' && !bar.isToday) {
+        <rect class="gap" [attr.x]="bar.x" [attr.y]="targetY()" [attr.width]="barWidth()" [attr.height]="baseline - targetY()" />
+      }
       <rect class="bar" [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="barWidth()" [attr.height]="bar.height" />
       @if (bar.showCount) {
         <text class="val" [attr.x]="bar.x + barWidth() / 2" [attr.y]="bar.y - 4" text-anchor="middle">{{ bar.calls }}</text>

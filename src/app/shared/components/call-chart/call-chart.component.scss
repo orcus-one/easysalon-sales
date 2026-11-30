@@ -17,6 +17,8 @@ text.val { font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums
 rect.bar { rx: 1.5; }
 /* Svak søyle bak hver dag, så dager uten telefoner står som tydelige hull. */
 rect.slot { fill: var(--surface-2); }
+/* Det som manglet til målet på en dag under mål: lys rød bak stolpen, fra bunnen og opp til mållinjen. */
+rect.gap { fill: var(--crit-soft); rx: 1.5; }
 
 /* Grønn på mål, rød under, dempet for dager som ikke måles. Samme regler som kortene på KPI-siden. */
 g[data-status="met"] rect.bar { fill: var(--ok); }
