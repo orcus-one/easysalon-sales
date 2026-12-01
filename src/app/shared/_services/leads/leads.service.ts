@@ -12,23 +12,32 @@ export class LeadsService {
 
     private readonly supabase = inject(SupabaseService);
 
-    // PostgREST returnerer maks 1000 rader om ikke annet er sagt. Grensen her er romslig for
-    // dagens volum (846), og må gjøres om til sidevis henting før den nås.
-    private static readonly MaxRows = 5000;
+    // Større tabeller hentes sidevis, så det ikke finnes et tak på antall rader.
     private static readonly PageSize = 1000;
 
     private static readonly LeadColumns =
         'id, navn, bedriftsnavn, orgnummer, telefon, epost, source_id, kilde, kampanje_id, status, opprettet_ekst, neste_oppfolging, oppfolging_tid, ' +
         'demo_dato, demo_tid, registrert_dato, lisenser';
 
+    /**
+     * Alle leads, nyeste først. Hentes sidevis: basen hadde 846 leads da dette ble skrevet og fikk 3767 til
+     * i én import 2026-12-01. Id er med i sorteringen fordi importerte leads kan ha samme tidspunkt, og uten
+     * en entydig rekkefølge kan en rad komme to ganger eller falle ut mellom sidene.
+     */
     async getLeads(): Promise<Array<ILead>> {
-        const { data, error } = await this.supabase.client
-            .from('leads')
-            .select<string, ILead>(LeadsService.LeadColumns)
-            .order('opprettet_ekst', { ascending: false })
-            .limit(LeadsService.MaxRows);
-        if (error) throw error;
-        return data ?? [];
+        const all: Array<ILead> = [];
+        for (let from = 0; ; from += LeadsService.PageSize) {
+            const { data, error } = await this.supabase.client
+                .from('leads')
+                .select<string, ILead>(LeadsService.LeadColumns)
+                .order('opprettet_ekst', { ascending: false })
+                .order('id', { ascending: true })
+                .range(from, from + LeadsService.PageSize - 1);
+            if (error) throw error;
+            all.push(...(data ?? []));
+            if (!data || data.length < LeadsService.PageSize) break;
+        }
+        return all;
     }
 
     private static readonly LeadDetailColumns = LeadsService.LeadColumns + ', notater, forst_kontakt_at, oppdatert_at';
