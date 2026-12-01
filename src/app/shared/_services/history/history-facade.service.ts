@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { IHistoryDay } from '../../_interfaces/interface-leads';
+import { IEventTypeOption, IHistoryDay } from '../../_interfaces/interface-leads';
 import { StateService } from '../__state/state.service';
 import { LeadsFacadeService } from '../leads/leads-facade.service';
 import { LeadsHelperService } from '../leads/leads-helper.service';
@@ -19,7 +19,15 @@ export class HistoryFacadeService {
     static readonly DayOptions = [7, 14, 30];
 
     readonly days = signal(HistoryFacadeService.DayOptions[0]);
-    readonly typeOptions = LeadsHelperService.EventTypes;
+    /**
+     * Filteret «Demo booket» er ikke en hendelsestype, men statusendringene til «Demo booket» (Kenneth
+     * 2026-12-01). Det står foran «Demo gjennomført» blant valgene.
+     */
+    static readonly DemoBookedFilter = 'demo_booket';
+    readonly typeOptions: Array<IEventTypeOption> = LeadsHelperService.EventTypes.flatMap(option =>
+        option.type === LeadsHelperService.DemoCompletedType
+            ? [{ type: HistoryFacadeService.DemoBookedFilter, label: 'Demo booket' }, option]
+            : [option]);
     /** Typene som vises fra start (Kenneth 2026-11-09). Resten kan skrus på med filteret. */
     static readonly DefaultTypes = ['ringt_klikk', 'sms_klikk', 'mote_klikk'];
 
@@ -48,7 +56,9 @@ export class HistoryFacadeService {
 
     readonly items = computed(() => {
         const enabled = this.enabledTypes();
-        return this.itemsInPeriod().filter(i => enabled.has(i.event.type));
+        const demoBooked = enabled.has(HistoryFacadeService.DemoBookedFilter);
+        return this.itemsInPeriod().filter(i =>
+            enabled.has(i.event.type) || (demoBooked && this.leadsHelper.isDemoBooked(i.event)));
     });
 
     readonly groups = computed<Array<IHistoryDay>>(() => {

@@ -31,6 +31,16 @@ export class LeadsHelperService {
     /** Steget i pipeline_steg et lead flyttes til når demoen er holdt. */
     static readonly DemoCompletedStatus = 'demo_gjennomfort';
     static readonly StatusChangedType = 'status_endret';
+    /** Steget i pipeline_steg et lead står på når demoen er booket. */
+    static readonly DemoBookedStatus = 'demo_booket';
+
+    /**
+     * Om hendelsen er en booket demo. Booking har ingen egen hendelsestype, så det leses av statusendringen
+     * til «Demo booket». En ombooking som flytter statusen på nytt gir en ny linje.
+     */
+    isDemoBooked(event: ILeadEvent): boolean {
+        return event.type === LeadsHelperService.StatusChangedType && event.til_status === LeadsHelperService.DemoBookedStatus;
+    }
 
     /**
      * Om et lead med denne statusen står på et steg før target. Status flyttes bare fremover: står leadet på
