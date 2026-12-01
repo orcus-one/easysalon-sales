@@ -62,7 +62,8 @@
   <div class="card kpi">
     <span class="eyebrow">Leads</span>
     <span class="kpi-value num">{{ kpis().total | number:'1.0-0' }}</span>
-    <span class="muted">totalt</span>
+    <!-- Leads som er sluppet i ringekøen. De som er holdt tilbake hentes ikke, bare telles. -->
+    <span class="muted">i ringekøen@if (heldBackLeadCount() > 0) {, {{ heldBackLeadCount() | number:'1.0-0' }} holdt tilbake}</span>
   </div>
   <div class="card kpi">
     <span class="eyebrow">Telefoner denne uken</span>

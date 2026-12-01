@@ -50,14 +50,16 @@ export class LeadsFacadeService {
         this.error.set('');
         try {
             const now = new Date();
-            const [leads, steps, sources, events, organisations] = await Promise.all([
+            const [leads, heldBack, steps, sources, events, organisations] = await Promise.all([
                 this.leadsService.getLeads(),
+                this.leadsService.getHeldBackLeadCount(),
                 this.leadsService.getPipelineSteps(),
                 this.leadsService.getSources(),
                 this.leadsService.getEvents(this.eventsSince(now)),
                 this.leadsService.getOrganisations()
             ]);
             this.stateService.leads.set(leads);
+            this.stateService.heldBackLeadCount.set(heldBack);
             this.stateService.pipelineSteps.set(steps);
             this.stateService.sources.set(sources);
             this.stateService.leadEvents.set(events);

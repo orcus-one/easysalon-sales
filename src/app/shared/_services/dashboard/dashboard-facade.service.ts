@@ -36,6 +36,8 @@ export class DashboardFacadeService {
     readonly loadedAt = this.leadsFacade.loadedAt;
     readonly hasLoaded = computed(() => this.stateService.leadsLoaded());
 
+    /** Leads som er holdt tilbake fra ringekøen. De hentes ikke og er ikke med i tallene ellers. */
+    readonly heldBackLeadCount = this.stateService.heldBackLeadCount;
     readonly kpis = computed(() => this.leadsHelper.kpis(this.stateService.leads(), this.loadedAt()));
     readonly pipeline = computed(() => this.leadsHelper.pipeline(this.stateService.leads(), this.stateService.pipelineSteps()));
     readonly bySource = computed(() => this.leadsHelper.bySource(this.stateService.leads(), this.stateService.sources()));

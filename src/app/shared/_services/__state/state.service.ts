@@ -38,6 +38,8 @@ export class StateService {
     readonly leadEvents = signal<Array<ILeadEvent>>([]);
     /** false til første vellykkede henting, så visningen kan skille tomt fra ikke lastet. */
     readonly leadsLoaded = signal(false);
+    /** Antall leads som er holdt tilbake fra ringekøen. De er ikke med i leads, bare talt. */
+    readonly heldBackLeadCount = signal(0);
     /** Dialogen «Opprett lead» på Leads-siden. */
     readonly isLeadFormOpen = signal(false);
 

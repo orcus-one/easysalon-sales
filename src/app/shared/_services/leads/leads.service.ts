@@ -20,7 +20,24 @@ export class LeadsService {
         'demo_dato, demo_tid, registrert_dato, lisenser';
 
     /**
-     * Alle leads, nyeste først. Hentes sidevis: basen hadde 846 leads da dette ble skrevet og fikk 3767 til
+     * Antall leads som er holdt tilbake fra ringekøen (klar_for_ko false). De hentes ikke, bare telles: et
+     * kall uten rader som gir antallet. Se getLeads.
+     */
+    async getHeldBackLeadCount(): Promise<number> {
+        const { count, error } = await this.supabase.client
+            .from('leads')
+            .select('id', { count: 'exact', head: true })
+            .eq('klar_for_ko', false);
+        if (error) throw error;
+        return count ?? 0;
+    }
+
+    /**
+     * Leads som er sluppet i ringekøen (klar_for_ko true), nyeste først. De som er holdt tilbake hentes ikke
+     * (Kenneth 2026-12-01): de er importert råmateriale som ingen har rørt, og utvalget ville ellers vokst
+     * med hver import. Kontrollert mot basen 2026-12-01: alle 3915 som var holdt tilbake hadde status «ny»,
+     * og ingen lead med annen status var holdt tilbake.
+     * Hentes sidevis: basen hadde 846 leads da dette ble skrevet og fikk 3767 til
      * i én import 2026-12-01. Id er med i sorteringen fordi importerte leads kan ha samme tidspunkt, og uten
      * en entydig rekkefølge kan en rad komme to ganger eller falle ut mellom sidene.
      */
@@ -30,6 +47,7 @@ export class LeadsService {
             const { data, error } = await this.supabase.client
                 .from('leads')
                 .select<string, ILead>(LeadsService.LeadColumns)
+                .eq('klar_for_ko', true)
                 .order('opprettet_ekst', { ascending: false })
                 .order('id', { ascending: true })
                 .range(from, from + LeadsService.PageSize - 1);

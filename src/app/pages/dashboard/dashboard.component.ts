@@ -19,6 +19,7 @@ export class DashboardComponent {
   readonly hasLoaded = this.dashboardFacade.hasLoaded;
   readonly loadedAt = this.dashboardFacade.loadedAt;
   readonly kpis = this.dashboardFacade.kpis;
+  readonly heldBackLeadCount = this.dashboardFacade.heldBackLeadCount;
   readonly pipeline = this.dashboardFacade.pipeline;
   readonly bySource = this.dashboardFacade.bySource;
   readonly activity = this.dashboardFacade.activity;
