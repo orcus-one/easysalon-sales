@@ -129,7 +129,7 @@ export class LeadsHelperService {
         const months = new Map<string, IMonthlySummary>();
         for (let m = 0; m <= now.getMonth(); m++) {
             const key = this.toMonthKey(new Date(now.getFullYear(), m, 1));
-            months.set(key, { month: key, newLeads: 0, calls: 0, sms: 0, meetings: 0, demos: 0, won: 0, licenses: 0 });
+            months.set(key, { month: key, newLeads: 0, calls: 0, sms: 0, meetings: 0, demos: 0, demosCompleted: 0, won: 0, licenses: 0 });
         }
         const monthOf = (value: string) => value.slice(0, 7);
 
@@ -154,6 +154,11 @@ export class LeadsHelperService {
             if (e.type === 'ringt_klikk') row.calls += 1;
             if (e.type === 'sms_klikk') row.sms += 1;
             if (e.type === 'mote_klikk') row.meetings += 1;
+        }
+        // Talt som på KPI-siden: et lead én gang per dag.
+        for (const [day, count] of this.completedDemosByDay(events)) {
+            const row = months.get(day.slice(0, 7));
+            if (row) row.demosCompleted += count;
         }
         return [...months.values()];
     }

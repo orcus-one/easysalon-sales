@@ -216,7 +216,10 @@ export interface IMonthlySummary {
     calls: number;
     sms: number;
     meetings: number;
+    /** Demoer med demodato i måneden, booket eller holdt. */
     demos: number;
+    /** Demoer merket gjennomført i måneden, lagt på dagen de ble registrert. Et lead teller én gang per dag. */
+    demosCompleted: number;
     won: number;
     licenses: number;
 }

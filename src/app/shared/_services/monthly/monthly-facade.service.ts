@@ -31,9 +31,10 @@ export class MonthlyFacadeService {
         sms: sum.sms + r.sms,
         meetings: sum.meetings + r.meetings,
         demos: sum.demos + r.demos,
+        demosCompleted: sum.demosCompleted + r.demosCompleted,
         won: sum.won + r.won,
         licenses: sum.licenses + r.licenses
-    }), { month: 'total', newLeads: 0, calls: 0, sms: 0, meetings: 0, demos: 0, won: 0, licenses: 0 }));
+    }), { month: 'total', newLeads: 0, calls: 0, sms: 0, meetings: 0, demos: 0, demosCompleted: 0, won: 0, licenses: 0 }));
 
     ensureLoaded(): void {
         this.leadsFacade.ensureLoaded();

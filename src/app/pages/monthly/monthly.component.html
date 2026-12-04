@@ -22,7 +22,8 @@
           <th class="r">Ringt</th>
           <th class="r">SMS</th>
           <th class="r">Møter</th>
-          <th class="r">Demoer</th>
+          <th class="r">Demoer booket</th>
+          <th class="r">Demoer gjennomført</th>
           <th class="r">Vunnet</th>
           <th class="r">Lisenser</th>
         </tr>
@@ -36,6 +37,7 @@
             <td class="num r">{{ row.sms | number:'1.0-0' }}</td>
             <td class="num r">{{ row.meetings | number:'1.0-0' }}</td>
             <td class="num r">{{ row.demos | number:'1.0-0' }}</td>
+            <td class="num r">{{ row.demosCompleted | number:'1.0-0' }}</td>
             <td class="num r">{{ row.won | number:'1.0-0' }}</td>
             <td class="num r">{{ row.licenses | number:'1.0-0' }}</td>
           </tr>
@@ -49,11 +51,12 @@
           <td class="num r">{{ total().sms | number:'1.0-0' }}</td>
           <td class="num r">{{ total().meetings | number:'1.0-0' }}</td>
           <td class="num r">{{ total().demos | number:'1.0-0' }}</td>
+          <td class="num r">{{ total().demosCompleted | number:'1.0-0' }}</td>
           <td class="num r">{{ total().won | number:'1.0-0' }}</td>
           <td class="num r">{{ total().licenses | number:'1.0-0' }}</td>
         </tr>
       </tfoot>
     </table>
   </div>
-  <p class="muted note">Nye leads etter dato leadet kom inn. Ringt, SMS og møter er loggførte handlinger. Demoer etter demodato, vunnet etter registreringsdato.</p>
+  <p class="muted note">Nye leads etter dato leadet kom inn. Ringt, SMS og møter er loggførte handlinger. Demoer booket etter demodato. Demoer gjennomført etter dagen de ble registrert som holdt, talt fra 26.11.2026. Vunnet etter registreringsdato.</p>
 </section>
